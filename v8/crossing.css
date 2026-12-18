@@ -1,0 +1,14 @@
+/* Pointer targets are invisible and stay on the actors and street furniture. */
+#crossingUI .cr-area{position:absolute;inset:0;overflow:hidden;outline:none}
+#crossingUI .cr-road{position:absolute;inset:0;touch-action:none;cursor:n-resize;width:100%;height:100%}
+#crossingUI :is(.cr-hand,.cr-call,.cr-goal){position:absolute;transform:translate(-50%,-50%);cursor:pointer;touch-action:none;outline-offset:3px}
+#crossingUI .cr-road:focus-visible{outline:3px solid #ffe6b4;outline-offset:-8px}
+#crossingUI :is(.cr-hand,.cr-call,.cr-goal):focus-visible{outline:2px dashed #ffe8ab;outline-offset:-6px}
+#crossingUI .cr-bottom{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom));width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(6px,1vh,14px);pointer-events:none;text-align:center}
+#crossingUI .cr-caption,#crossingUI .cr-hint{width:fit-content;max-width:94%;text-wrap:balance;background:#121e29f7;color:#ffefd0;padding:.28em .9em .39em;clip-path:polygon(0 3%,37% 0,99% 4%,100% 96%,62% 100%,1% 98%);font:italic clamp(18px,min(2.1vw,3.44vh),33px)/1.22 Georgia,serif;transform:rotate(-.45deg)}
+#crossingUI .cr-caption.mom{background:#fff0ce;color:#142532;font-style:normal}
+#crossingUI .cr-hint{padding:.39em .95em .53em;font:600 clamp(14px,min(1.27vw,2.1vh),19px)/1.3 var(--ui);color:#fff7e6;transform:none}
+#crossingUI .cr-caption:empty,#crossingUI .cr-hint:empty{display:none}
+#crossingUI .cr-leave{pointer-events:auto}
+@media(max-aspect-ratio:3/4){#crossingUI .cr-bottom{bottom:max(8vh,env(safe-area-inset-bottom))}#crossingUI .cr-caption{font-size:clamp(18px,5.4vw,24px)}}
+@media(max-height:535px) and (min-aspect-ratio:5/4){#crossingUI .cr-bottom{bottom:1.8vh;flex-direction:row;padding:0 8px}#crossingUI .cr-caption{max-width:56%;font-size:clamp(16px,4.2vh,20px)}#crossingUI .cr-hint{max-width:40%;font-size:14px}}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a17">
+<title>On Our Way Home · Playtest 5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23171916'/%3E%3Cpath d='M8 25L22 16L35 7L28 24L36 30L20 27L15 39Z' fill='ivory'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="Walk with Mom through one fictional autistic child’s neighborhood. Make a rhythm, cross the street and share the way home.">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="laundry.css">
+<link rel="stylesheet" href="crossing.css">
+<link rel="stylesheet" href="market.css">
+</head>
+<body data-state="title">
+<canvas id="stage" aria-label="A child walking home with Mom through a town by the water."></canvas>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<filter id="torn" x="-5%" y="-6%" width="110%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".14 .27" numOctaves="4" result="grain" seed="15"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<symbol id="right" viewBox="0 0 50 24"><path d="M1 12L46 11M34 2L47 11L34 22" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 13h6l7-7v20l-7-7H3z" fill="currentColor"/><path d="M20 11q5 5 0 10M24 7q9 9 0 18"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M3 13h6l7-7v20l-7-7H3z" fill="currentColor"/><path d="m20 12 8 8m0-8-8 8"/></symbol>
+</defs></svg>
+<button id="places" hidden aria-label="Revisit a place" title="Revisit a place">
+<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6l8-3 8 4 8-3v20l-8 3-8-4-8 3zM11 3v20m8-16v20" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M6 14q4 3 9-1t9 2" fill="none" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.8"/></svg><span>Our walk</span></button>
+<header><button id="soundBtn" aria-label="Mute sound" title="Mute sound"><svg><use href="#sound"/></svg></button><button id="about" aria-label="How to play" title="How to play"><svg id="help" viewBox="0 0 32 32"><path d="M10 12 Q11 5 17 6 C25 6 24 15 19 16Q16 17 16 21M16 25v.5" stroke-width="3"/></svg><svg id="rest" viewBox="0 0 32 32"><path d="M11 7v18M21 7v18" stroke-width="4"/></svg></button></header>
+<main id="title">
+<h1 aria-label="On Our Way Home">
+<svg viewBox="-4 -6 646 293" role="img" aria-hidden="true">
+<defs>
+<path id="O" d="M1 27Q0 1 34 1Q69 0 69 28L68 101Q69 130 34 130Q-1 131 1 103ZM27 27L26 102Q26 110 34 110Q42 110 42 101L43 28Q43 20 35 20Q27 20 27 27Z"/>
+<path id="H" d="M0 3L27 2L26 53H43L44 1H70L68 129L42 130L43 76L26 77L25 129H0Z"/>
+<path id="E" d="M1 2L59 1L59 24L28 25L28 52L54 51V74H28L27 106L60 105L59 129H0Z"/>
+</defs>
+<g filter="url(#torn)" fill="currentColor" fill-rule="evenodd">
+<g transform="translate(6,5) scale(1.18 .94)">
+<use href="#O"/><path d="M76 2H102L124 67L122 1H145L144 129H119L99 69L100 129H75Z"/>
+<use href="#O" x="180"/><path d="M257 2L285 1L283 99Q283 107 291 107Q298 107 298 99L299 2L327 0L325 101Q325 130 290 131Q255 131 256 102Z"/>
+<path fill-rule="evenodd" d="M337 1L374 0Q409 0 409 33L409 48Q408 66 397 73L412 129L382 130L372 80L364 80L365 129L336 130ZM365 24L365 58L374 58Q382 58 382 48L382 34Q382 24 374 24Z"/>
+</g>
+<g transform="translate(0 139) scale(1.065 1.045)">
+<path d="M0 1L27 2L32 78L42 1H64L72 78L80 1L105 0L86 129H59L52 62L42 130L14 129Z"/>
+<path d="M115 2L156 0L171 129L144 130L142 106H125L123 129H97ZM127 85L140 84L134 25Z"/>
+<path d="M157 2H186L197 48L209 1L236 0L210 79L209 130L182 129L183 79Z"/>
+<use href="#H" x="258"/><use href="#O" x="334"/>
+<path d="M410 2L445 1L460 67L475 2L511 1L509 129L483 130L484 57L467 129H450L435 59L434 129H408Z"/><use href="#E" x="517"/>
+</g></g>
+</svg></h1>
+<div class="begin"><button id="start" class="stamp">Start walking<svg aria-hidden="true"><use href="#right"/></svg></button>
+</div>
+</main>
+<div id="words" aria-live="polite"><div id="speech"></div><div id="tip"></div><button id="againHere" hidden class="paper"></button></div>
+<nav id="pad" hidden aria-label="Movement"><button data-key="ArrowLeft" aria-label="Walk left">←</button><button data-key="ArrowRight" aria-label="Walk right">→</button><button data-key="Space" aria-label="Jump">↑</button></nav>
+<section id="seaUI" class="sceneUI" hidden aria-label="Sunday Wash"></section>
+<section id="crossingUI" class="sceneUI" hidden aria-label="The crossing"></section>
+<section id="marketUI" class="sceneUI" hidden aria-label="Field Market"></section>
+<section id="ending" hidden aria-label="At home"></section>
+<dialog id="fork" aria-labelledby="forkTitle">
+<h2 id="forkTitle">“You lead. Which way?”</h2>
+<p>We can get oats now or save the shopping for tomorrow.</p>
+<div class="forkPaths">
+<button id="toMarket"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M25 9L71 4L80 64L32 69Z" fill="#fff2ce" stroke="#212b32" stroke-width="2.5"/><circle cx="52" cy="38" r="16" fill="#ffbd4a"/><path d="M31 48Q50 40 75 44L79 63L33 68Z" fill="#be5536"/><path d="M33 56L76 49L79 63L33 68Z" fill="#1a3d50"/><path d="M33 16L64 13" stroke="#743b30" stroke-width="4"/></svg>Stop at the market</button>
+<button id="toRiver"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M17 50L42 11L74 46Z" fill="#ffcf73" stroke="#132e40" stroke-width="2"/><path d="M5 32L52 43L93 26L74 55H30Z" fill="#fdf4db" stroke="#132e40" stroke-width="2.5"/><path d="M8 60Q23 56 37 60T63 60T94 60M24 67H75" fill="none" stroke="#15536a" stroke-width="2.5"/></svg>Home by the river</button>
+</div></dialog>
+<dialog id="mapDialog" aria-labelledby="mapTitle">
+ <h2 id="mapTitle">Our walk</h2>
+ <p id="mapNote">Where shall we go back to?</p>
+ <div id="landmarks"></div><button id="closeMap" class="stamp">Stay here</button>
+</dialog>
+<dialog id="pause" aria-labelledby="pauseTitle">
+<h2 id="pauseTitle">On Our Way Home</h2>
+<p>Walk home with one autistic boy and his mom. You can stop anywhere. Every scene works with sound off. Expect traffic noise and brief, sharp packaging sounds.</p>
+<dl><dt>Walk</dt><dd>← → &nbsp; or &nbsp; A D</dd><dt>Jump or interact</dt><dd>Space</dd><dt>Follow Mom’s voice</dt><dd>Move left or right</dd><dt>Revisit a stop</dt><dd>Our walk</dd><dt>Pause</dt><dd>Esc</dd></dl>
+<p class="only-touch">Hold an arrow to walk. Tap the objects you notice.</p>
+<div class="settings"><label><input id="motion" type="checkbox"> Reduce motion</label>
+<label><input id="audioOn" type="checkbox"> Sound</label><label><input id="fullText" type="checkbox"> Steady listening &amp; captions</label><label><input id="clearLabels" type="checkbox"> Clear labels</label><label><input id="softer" type="checkbox"> Soften sharp sounds</label><label class="volume">Volume <input type="range" min="0" max="100" value="45" id="volume"></label></div>
+<div class="pauseActions"><button id="back" class="stamp">Continue</button><button id="continueWalk" hidden>Continue saved walk</button><button id="skip" hidden>Skip this stop</button><button id="reset" hidden>Start over</button></div>
+<details id="transcript"><summary>Opening dialogue</summary><p>“Mom? How long till we’re home?”<br>“About ten minutes.”<br>“You only count the walking.”<br>“Then let’s take our time.”</p></details>
+<p class="note">“Mesmerize” by <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500005" target="_blank" rel="noopener">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Volume adjusted and looped. Synthesized voices use <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium" target="_blank" rel="noopener">Piper</a> and <a href="https://www.openslr.org/141/" target="_blank" rel="noopener">LibriTTS-R</a> (CC BY 4.0).</p>
+</dialog>
+<script src="walkers.js"></script><script src="art.js"></script><script src="town.js"></script><script src="worlds.js"></script><script src="sound.js"></script><script src="stops.js"></script>
+<script src="memory.js"></script><script src="duet.js"></script><script src="laundry.js"></script><script src="crossing-pair.js"></script><script src="crossing.js"></script><script src="market.js"></script>
+<script src="finale.js"></script><script src="game.js"></script><script src="screen.js"></script>
+</body></html>

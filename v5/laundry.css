@@ -1,0 +1,81 @@
+/* Sunday Wash uses the same cut-paper captions as the street. */
+#seaUI {
+  --wash-cream: #fff2d7;
+  gap: clamp(8px,1.5vh,16px);
+  padding: 0 3vw max(4.2vh,calc(env(safe-area-inset-bottom) + 12px));
+}
+#seaUI .wash-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+}
+#seaUI .wash-caption:empty,
+#seaUI .text:empty,
+#seaUI .hint:empty { display: none; }
+#seaUI .text {
+  max-width: min(93vw,34em);
+  font-size: clamp(20px,min(2.3vw,3.6vh),33px);
+}
+#seaUI .hint {
+  font: 600 clamp(14px,min(1.23vw,2.35vh),19px)/1.33 var(--ui);
+  text-wrap: balance;
+  letter-spacing: .005em;
+  padding: .25em .65em .35em;
+  color: #fff6df;
+  background: #0b2339ed;
+  clip-path: polygon(0 3%,37% 0,99% 3%,100% 98%,61% 100%,1% 95%);
+}
+#seaUI .wash-walk {
+  background: var(--wash-cream);
+  color: #142331;
+  min-height: 44px;
+  padding: .62em 1.03em;
+  font: 600 clamp(15px,1.2vw,19px)/1.2 var(--ui);
+  transform: rotate(-.8deg);
+  box-shadow: 2px 3px #0b2339;
+  border: 1.5px solid #102435;
+}
+#seaUI .wash-walk span { margin-left: .6em; }
+#seaUI .wash-walk:hover, #seaUI .wash-walk:focus-visible { background: #ffda82; }
+#seaUI .wash-walk:active { translate: 1px 2px; box-shadow: none; }
+body[data-scene=laundry] #stage { cursor: pointer; touch-action: none; }
+body[data-scene=laundry] #stage:active { cursor: grabbing; }
+@media (max-height: 520px) {
+  #seaUI { gap: 5px; padding-bottom: max(2.3vh,env(safe-area-inset-bottom)); }
+  #seaUI .wash-caption { gap: 4px; }
+  #seaUI .text { font-size: 17px; padding-block: .21em; }
+  #seaUI .hint { font-size: 13px; }
+  #seaUI .wash-walk { padding: .41em 1em; }
+}
+
+/* Once the street is visible again, the pavement above this strip belongs to the actors. */
+#seaUI {
+  padding: 0 max(12px,env(safe-area-inset-right)) max(2.2vh,env(safe-area-inset-bottom));
+  gap: clamp(5px,1vh,10px);
+}
+#seaUI .text::before {
+  content: attr(data-speaker);
+  display: inline-block;
+  margin-right: .72em;
+  font: 700 .58em/1.2 var(--ui);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  vertical-align: .16em;
+}
+#seaUI .text { font-size: clamp(18px,min(2vw,3.2vh),29px); }
+#seaUI .wash-caption { gap: 6px; }
+#seaUI .hint { font-size: clamp(14px,min(1.12vw,2.08vh),18px); }
+#seaUI .wash-walk { white-space: nowrap; }
+@media (max-height: 690px) and (min-width: 530px) {
+  #seaUI { flex-direction: row; justify-content: center; align-items: flex-end;
+    padding-bottom: max(1.5vh,env(safe-area-inset-bottom)); gap: 12px; }
+  #seaUI .wash-caption { justify-content: center; min-height: 44px; }
+  #seaUI .text { font-size: clamp(16px,3.35vh,21px); }
+}
+@media (max-width: 529px) and (max-height: 740px) {
+  #seaUI { gap: 4px; padding-bottom: max(1.5vh,env(safe-area-inset-bottom)); }
+  #seaUI .text { font-size: 17px; padding-block: .19em; }
+  #seaUI .wash-walk { min-height: 40px; }
+  #seaUI .hint { font-size: 13px; }
+}

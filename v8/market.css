@@ -1,0 +1,46 @@
+/* A folded grocery note, ink captions and the glass of the shop. */
+#marketUI{position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--paper);overflow:hidden}
+#marketUI .mk-list{position:absolute;top:max(1.6vh,env(safe-area-inset-top));left:max(2.6vw,env(safe-area-inset-left));display:flex;align-items:center;gap:0;max-width:calc(100vw - 156px);min-height:54px;background:#fff1d1;color:#152631;padding:7px 27px 9px 17px;transform:rotate(-1.3deg);box-shadow:3px 4px #0e1e2777;text-align:left;pointer-events:auto}
+#marketUI .mk-list small{display:block;font:700 10px/1.2 var(--ui);letter-spacing:.15em;color:#8a3c30;margin:0 0 4px}
+#marketUI .mk-list strong{display:block;font:italic bold clamp(20px,3.1vh,34px)/1.1 Georgia,serif;white-space:nowrap}
+#marketUI .mk-list canvas{flex:none;height:clamp(50px,8.3vh,81px);width:0;max-width:0;transform-origin:left center;transform:perspective(180px) rotateY(-85deg);transition:max-width .25s,transform .25s,margin-left .22s}
+#marketUI .mk-list[aria-expanded=true] canvas{width:auto;max-width:56px;margin-left:14px;transform:perspective(180px) rotateY(0) rotate(2deg)}
+#marketUI .mk-list i{position:absolute;bottom:0;right:0;width:20px;height:20px;background:linear-gradient(135deg,#e3b45e 50%,#182a37 51%);filter:drop-shadow(-1px -1px 0 #151f2a35);transition:width .2s,height .2s}
+#marketUI .mk-list:is(:hover,:focus-visible) i{width:25px;height:25px}
+#marketUI .mk-list[aria-expanded=true] i{width:12px;height:12px}
+#marketUI .mk-shelves{position:absolute;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));pointer-events:auto;touch-action:none}
+#marketUI .mk-product{position:relative;touch-action:none;outline:none;min-width:0;min-height:0}
+#marketUI .mk-product:focus-visible{outline:2px dashed #fff3c6;outline-offset:-3px;z-index:1}
+#marketUI .mk-checked::before{content:"";position:absolute;bottom:4px;left:5%;width:9px;height:9px;border:2px solid #15222b;background:#fff3d5;border-radius:48%}
+#marketUI .mk-caption{position:absolute;bottom:max(2.5vh,env(safe-area-inset-bottom));width:100%;padding:0 10px;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1vh,12px);pointer-events:none}
+#marketUI .mk-caption p{font:italic clamp(18px,min(2.1vw,3.3vh),32px)/1.22 Georgia,serif;text-align:center;margin:0;max-width:95vw;text-wrap:balance;background:#111c25f2;color:#fff3dc;padding:.31em .9em .39em;clip-path:polygon(.5% 3%,47% 0,100% 3%,99% 97%,57% 100%,0 96%)}
+#marketUI .mk-caption p:empty{display:none}
+#marketUI .mk-leave{pointer-events:auto;background:#ffdb94}
+#marketUI .mk-leave:hover{background:var(--paper)}
+#marketUI .mk-walk{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none}
+#marketUI .mk-walk{cursor:e-resize;outline:none}
+#marketUI .mk-walk::before{content:'';position:absolute;inset:0 60% 0 0;cursor:w-resize}
+#marketUI button:focus-visible:not(.mk-product){outline:3px solid #fff4cf;outline-offset:2px}
+#marketUI .mk-hand{position:absolute;width:42px;height:38px;pointer-events:auto;cursor:pointer}
+#marketUI .mk-caption p.mk-mom{background:#fff1d5;color:#17232a;font-style:normal}
+#marketUI .mk-hint{background:#12232df2;color:#fff4d9;font:700 clamp(14px,1.18vw,19px)/1.25 var(--ui);padding:.42em 1.1em;text-align:center;text-wrap:balance;clip-path:polygon(0 4%,49% 0,100% 3%,99% 100%,0 96%)}
+#marketUI .mk-leave:focus-visible{outline-offset:3px}
+@media(max-width:365px){#marketUI .mk-list strong{font-size:15px}#marketUI .mk-list canvas{height:45px}#marketUI .mk-caption p{font-size:16px}}
+@media(max-height:500px){#marketUI .mk-hint{padding:.22em .85em;font-size:13px}}
+@media(max-width:680px){
+  #marketUI .mk-list{max-width:calc(100vw - 146px);padding:8px 17px 8px 12px}
+  #marketUI .mk-list strong{font-size:clamp(15px,4.8vw,22px)}
+  #marketUI .mk-list small{font-size:9px;letter-spacing:.09em}
+  #marketUI .mk-list canvas{height:54px}
+  #marketUI .mk-list[aria-expanded=true] canvas{margin-left:9px}
+  #marketUI .mk-caption p{font-size:18px}
+}
+@media(max-height:500px){
+  #marketUI .mk-list{padding:4px 21px 4px 12px;min-height:39px;top:4px}
+  #marketUI .mk-list small{display:none}
+  #marketUI .mk-list strong{font-size:18px;line-height:1.55}
+  #marketUI .mk-list canvas{height:33px}
+  #marketUI .mk-caption{gap:4px;bottom:max(5px,env(safe-area-inset-bottom))}
+  #marketUI .mk-caption p{font-size:15px;padding:.15em .8em .2em}
+  #marketUI .mk-leave{min-height:36px;padding:.45em 1em}
+}

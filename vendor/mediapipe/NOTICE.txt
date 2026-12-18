@@ -1,0 +1,4 @@
+MediaPipe Tasks Vision 0.10.21, Copyright Google LLC. Apache License 2.0; see LICENSE.
+Runtime: https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21
+Hand model: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Upstream: https://github.com/google-ai-edge/mediapipe
