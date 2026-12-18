@@ -1,0 +1,9 @@
+README.md text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+dist/** -text
+project-notes/** -text
+*.mp3 binary
+*.wav binary
+*.png binary
+dist/vendor/mediapipe/*.js -text -diff linguist-vendored
