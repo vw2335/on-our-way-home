@@ -1,10 +1,10 @@
 # On Our Way Home
 
-**[Play the game](https://on-our-way-home-v9.valiyw207.chatgpt.site/)** · [Download the complete source ZIP](https://github.com/vw2335/on-our-way-home/releases/download/v9.0.0/On-Our-Way-Home-v9-source.zip) · [Read the project notes](https://on-our-way-home-notes.valiyw207.chatgpt.site/)
+**[Play the game](https://vw2335.github.io/on-our-way-home/)** · [Download the complete source ZIP](https://github.com/vw2335/on-our-way-home/releases/latest/download/On-Our-Way-Home-v9-source.zip) · [Read the project notes](https://vw2335.github.io/on-our-way-home/project-notes/)
 
 Walk home with an autistic boy and his mom. When he pauses, is he waiting for a sound to fade or hoping to hear it again?
 
-[![In the washing machine, a yellow sock becomes a fish and a blue shirt turns into a whale.](project-notes/wash.png)](https://on-our-way-home-v9.valiyw207.chatgpt.site/)
+[![In the washing machine, a yellow sock becomes a fish and a blue shirt turns into a whale.](project-notes/wash.png)](https://vw2335.github.io/on-our-way-home/)
 
 ## The walk
 
@@ -24,9 +24,9 @@ The game includes traffic noise and brief, sharp sounds. Choose **Soft sounds** 
 
 ## Run a local copy
 
-**To play offline**, [download the single HTML file](https://github.com/vw2335/on-our-way-home/releases/download/v9.0.0/On-Our-Way-Home-v9.html) and open it in a browser. It contains the game, sounds and hand-tracking files.
+**To play offline**, [download the single HTML file](https://github.com/vw2335/on-our-way-home/releases/latest/download/On-Our-Way-Home-v9.html) and open it in a browser. It contains the game, sounds and hand-tracking files.
 
-**To work with the source**, unzip the [V9 source package](https://github.com/vw2335/on-our-way-home/releases/download/v9.0.0/On-Our-Way-Home-v9-source.zip) and run this command from the folder containing this README. You need Python 3, with no package installation or build step.
+**To work with the source**, unzip the [V9 source package](https://github.com/vw2335/on-our-way-home/releases/latest/download/On-Our-Way-Home-v9-source.zip) and run this command from the folder containing this README. You need Python 3, with no package installation or build step.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1

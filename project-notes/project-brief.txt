@@ -2,7 +2,7 @@ ON OUR WAY HOME
 Project brief  /  Version 9
 
 Play
-https://on-our-way-home-v9.valiyw207.chatgpt.site/
+https://vw2335.github.io/on-our-way-home/
 
 The question
 
@@ -31,8 +31,8 @@ What to test
 After playing, can someone offer two plausible reasons for a pause and suggest one form of support the child could decline? This is a proposed learning check. The project has not established a lasting change in empathy or behavior.
 
 Design notes and selected studies
-https://on-our-way-home-notes.valiyw207.chatgpt.site/
+https://vw2335.github.io/on-our-way-home/project-notes/
 
 Earlier playtests
-https://on-our-way-home-v5.valiyw207.chatgpt.site/
-https://on-our-way-home-v8.valiyw207.chatgpt.site/
+https://vw2335.github.io/on-our-way-home/v5/
+https://vw2335.github.io/on-our-way-home/v8/
